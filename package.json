@@ -1,9 +1,0 @@
-{
-  "name": "elite-aviator-ai",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Aviator historical multiplier analytics dashboard with manual data entry",
-  "main": "index.js",
-  "scripts": { "start": "node index.js" },
-  "engines": { "node": ">=18" }
-}
