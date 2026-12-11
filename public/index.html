@@ -1,0 +1,214 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="Aviator historical multiplier analytics and statistics dashboard.">
+  <title>ELITE AVIATOR AI — Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#top">
+      <span class="brand-mark">E<span>✦</span></span>
+      <span><b>ELITE</b><small>AVIATOR INTELLIGENCE</small></span>
+    </a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav-link" href="#analysis"><span>⌁</span> Analysis lab</a>
+    <a class="nav-link" href="#signal"><span>✧</span> Next-round analysis</a>
+    <a class="nav-link" href="#history"><span>▤</span> Round history</a>
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div>
+      <div><b>LOCAL ANALYTICS</b><small>Your data stays in this browser</small></div>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <header class="topbar">
+      <div class="crumb">WORKSPACE <span>/</span> <b>OVERVIEW</b></div>
+      <div class="top-actions">
+        <span class="live-pill"><i></i> SYSTEM READY</span>
+        <button class="icon-btn" id="exportBtn" title="Export CSV">⇩</button>
+      </div>
+    </header>
+
+    <section class="welcome" id="overview">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ANALYTICS TERMINAL <span class="version">V2.0</span></div>
+        <h1>See the data.<br><em>Know the limits.</em></h1>
+        <p>Track multiplier history, inspect distributions and test ideas without pretending random outcomes are predictable.</p>
+      </div>
+      <div class="welcome-orbit">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="orbit-core">AI<span>✦</span></div>
+        <div class="orbit-tag tag-a">DATA</div>
+        <div class="orbit-tag tag-b">SIGNAL</div>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-head">ROUNDS RECORDED <span>↗</span></div>
+        <div class="metric-value" id="totalRounds">0</div>
+        <div class="metric-foot">All manually entered rounds</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head">AVERAGE MULTIPLIER <span>∿</span></div>
+        <div class="metric-value" id="average">—</div>
+        <div class="metric-foot">Arithmetic mean of history</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head">1.00×–1.99× SHARE <span>▥</span></div>
+        <div class="metric-value" id="lowShare">—</div>
+        <div class="metric-foot">Share of recorded rounds</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head">2.00×+ SHARE <span>✳</span></div>
+        <div class="metric-value" id="highShare">—</div>
+        <div class="metric-foot">Share of recorded rounds</div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel entry-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">INPUT TERMINAL</div><h2>Record a round</h2></div>
+          <span class="panel-icon">＋</span>
+        </div>
+        <p class="muted">Enter the multiplier exactly as shown after a round ends.</p>
+        <form id="roundForm">
+          <label for="multiplier">MULTIPLIER VALUE</label>
+          <div class="input-wrap">
+            <input id="multiplier" type="number" min="1" max="1000000" step="0.01" placeholder="e.g. 2.45" required>
+            <span>×</span>
+          </div>
+          <div class="form-row">
+            <label class="check-label"><input id="confirmRound" type="checkbox" required> Round has ended</label>
+            <button class="primary-btn" type="submit">ADD RESULT <span>＋</span></button>
+          </div>
+          <div class="form-note" id="formMessage" aria-live="polite">Results are stored in this browser only.</div>
+        </form>
+        <div class="quick-entry">
+          <span>QUICK ADD</span>
+          <button data-value="1.20">1.20×</button>
+          <button data-value="1.50">1.50×</button>
+          <button data-value="2.00">2.00×</button>
+          <button data-value="5.00">5.00×</button>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">RECENT DISTRIBUTION</div><h2>Multiplier timeline</h2></div>
+          <span class="chart-caption">LATEST 30</span>
+        </div>
+        <div class="chart-area" id="timeline">
+          <div class="empty-chart">Add completed rounds to build your timeline.</div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot green"></i> 2.00× and above</span>
+          <span><i class="legend-dot grey"></i> Below 2.00×</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid lower-grid" id="analysis">
+      <article class="panel analysis-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">PATTERN RESEARCH</div><h2>Analysis lab</h2></div>
+          <span class="ai-chip">AI + STATS</span>
+        </div>
+        <div class="analysis-result" id="analysisResult">
+          <div class="analysis-symbol">✦</div>
+          <div>
+            <b>Awaiting sample data</b>
+            <p>Add at least 5 completed rounds to unlock a descriptive analysis. More data improves the summary, not predictability.</p>
+          </div>
+        </div>
+        <div class="stat-rows">
+          <div><span>Median multiplier</span><b id="median">—</b></div>
+          <div><span>Highest recorded</span><b id="highest">—</b></div>
+          <div><span>Lowest recorded</span><b id="lowest">—</b></div>
+          <div><span>Recent sample size</span><b id="sampleSize">0 rounds</b></div>
+        </div>
+        <div class="disclaimer">Experimental analysis describes past entries only. It does not forecast the next crash point or provide a betting edge.</div>
+      </article>
+
+      <article class="panel bands-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">DISTRIBUTION PROFILE</div><h2>Recorded bands</h2></div>
+        </div>
+        <div id="bands"><div class="empty-bands">Your multiplier bands will appear here.</div></div>
+        <div class="bands-foot">Percentages use your entered history, not a prediction of future rounds.</div>
+      </article>
+    </section>
+
+    <section class="panel signal-panel" id="signal">
+      <div class="panel-heading">
+        <div><div class="section-kicker">EXPERIMENTAL HISTORICAL MODEL</div><h2>Next-round analysis</h2></div>
+        <span class="ai-chip">NOT A CRASH PREDICTOR</span>
+      </div>
+      <p class="muted">Analyse your entered history to see category frequencies. These percentages describe past data; they are not reliable probabilities for the next independent round.</p>
+      <div class="signal-top">
+        <div class="signal-range">
+          <span class="signal-label">MOST FREQUENT HISTORICAL BAND</span>
+          <strong id="signalBand">—</strong>
+          <small id="signalSummary">Add at least 20 results to analyse.</small>
+        </div>
+        <div class="signal-confidence">
+          <span class="signal-label">DATA ADEQUACY</span>
+          <strong id="dataConfidence">—</strong>
+          <small id="confidenceNote">Not a prediction confidence score</small>
+        </div>
+      </div>
+      <div class="probability-list" id="probabilityList">
+        <div class="empty-bands">Your historical category breakdown will appear here.</div>
+      </div>
+      <div class="signal-actions">
+        <button class="primary-btn" id="analyseBtn" type="button">ANALYSE NEXT ROUND <span>↗</span></button>
+        <span class="signal-warning" id="signalWarning">No outcome can be known in advance. Never stake based on this analysis.</span>
+      </div>
+      <div class="signal-tracker">
+        <div><span class="signal-label">SETTLED EXPERIMENTAL SIGNALS</span><strong id="signalsSettled">0</strong></div>
+        <div><span class="signal-label">HISTORICAL BAND MATCH RATE</span><strong id="signalAccuracy">—</strong></div>
+        <div><span class="signal-label">PENDING SIGNAL</span><strong id="pendingSignal">None</strong></div>
+      </div>
+      <p class="disclaimer">A match means the next manually entered result fell inside the selected historical band. This is a simple retrospective test, not proof of predictive ability or an expected betting edge.</p>
+    </section>
+
+    <section class="panel history-panel" id="history">
+      <div class="panel-heading">
+        <div><div class="section-kicker">YOUR DATASET</div><h2>Round history</h2></div>
+        <div class="history-actions">
+          <button class="secondary-btn" id="importBtn">IMPORT CSV</button>
+          <button class="danger-btn" id="clearBtn">CLEAR ALL</button>
+          <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>MULTIPLIER</th><th>RECORDED AT</th><th></th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="4" class="empty-table">No rounds yet. Add your first result above.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span id="historyCount">0 records</span><span>Newest entries shown first</span></div>
+    </section>
+
+    <footer>
+      <span>ELITE AVIATOR AI <b>•</b> ANALYTICS, NOT A PREDICTION GUARANTEE</span>
+      <span>LOCAL-FIRST · V2.0</span>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
